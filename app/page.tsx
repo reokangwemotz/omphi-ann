@@ -2,264 +2,264 @@
 
 import { useMemo, useState } from "react";
 
-const memories = [
+const images = [
   {
     "id": 1,
     "category": "The beginning",
     "title": "The call that made us official",
-    "src": "/memories/01-the-call-that-made-us-official.webp",
+    "src": "/images/01-the-call-that-made-us-official.webp",
     "caption": "The call that made us official. A little piece of our story, kept right here."
   },
   {
     "id": 2,
     "category": "Our first date",
     "title": "Asking you ot be my girlfriend officially",
-    "src": "/memories/02-asking-you-ot-be-my-girlfriend-officially.webp",
+    "src": "/images/02-asking-you-ot-be-my-girlfriend-officially.webp",
     "caption": "Asking you ot be my girlfriend officially. A little piece of our story, kept right here."
   },
   {
     "id": 3,
     "category": "Our first date",
     "title": "First picture together",
-    "src": "/memories/03-first-picture-together.webp",
+    "src": "/images/03-first-picture-together.webp",
     "caption": "First picture together. A little piece of our story, kept right here."
   },
   {
     "id": 4,
     "category": "Our first date",
     "title": "First selfie together",
-    "src": "/memories/04-first-selfie-together.webp",
+    "src": "/images/04-first-selfie-together.webp",
     "caption": "First selfie together. A little piece of our story, kept right here."
   },
   {
     "id": 5,
     "category": "Our first date",
     "title": "The first picture I got of you",
-    "src": "/memories/05-the-first-picture-i-got-of-you.webp",
+    "src": "/images/05-the-first-picture-i-got-of-you.webp",
     "caption": "The first picture I got of you. A little piece of our story, kept right here."
   },
   {
     "id": 6,
     "category": "Our first date",
     "title": "The setting",
-    "src": "/memories/06-the-setting.webp",
+    "src": "/images/06-the-setting.webp",
     "caption": "The setting. A little piece of our story, kept right here."
   },
   {
     "id": 7,
     "category": "Our first date",
     "title": "Watching you get tipsy",
-    "src": "/memories/07-watching-you-get-tipsy.webp",
+    "src": "/images/07-watching-you-get-tipsy.webp",
     "caption": "Watching you get tipsy. A little piece of our story, kept right here."
   },
   {
     "id": 8,
     "category": "Adventures",
     "title": "Arcade date",
-    "src": "/memories/08-arcade-date.webp",
+    "src": "/images/08-arcade-date.webp",
     "caption": "Arcade date. A little piece of our story, kept right here."
   },
   {
     "id": 9,
     "category": "Adventures",
     "title": "Attended a wedding together",
-    "src": "/memories/09-attended-a-wedding-together.webp",
+    "src": "/images/09-attended-a-wedding-together.webp",
     "caption": "Attended a wedding together. A little piece of our story, kept right here."
   },
   {
     "id": 10,
     "category": "Adventures",
     "title": "Beach date",
-    "src": "/memories/10-beach-date.webp",
+    "src": "/images/10-beach-date.webp",
     "caption": "Beach date. A little piece of our story, kept right here."
   },
   {
     "id": 11,
     "category": "Adventures",
     "title": "beach selfie",
-    "src": "/memories/11-beach-selfie.webp",
+    "src": "/images/11-beach-selfie.webp",
     "caption": "Beach selfie. A little piece of our story, kept right here."
   },
   {
     "id": 12,
     "category": "Adventures",
     "title": "Boat cruise with table Mountain",
-    "src": "/memories/12-boat-cruise-with-table-mountain.webp",
+    "src": "/images/12-boat-cruise-with-table-mountain.webp",
     "caption": "Boat cruise with table Mountain. A little piece of our story, kept right here."
   },
   {
     "id": 13,
     "category": "Adventures",
     "title": "Boat cruise",
-    "src": "/memories/13-boat-cruise.webp",
+    "src": "/images/13-boat-cruise.webp",
     "caption": "Boat cruise. A little piece of our story, kept right here."
   },
   {
     "id": 14,
     "category": "Adventures",
     "title": "Drinks at Rooftop Avenue",
-    "src": "/memories/14-drinks-at-rooftop-avenue.webp",
+    "src": "/images/14-drinks-at-rooftop-avenue.webp",
     "caption": "Drinks at Rooftop Avenue. A little piece of our story, kept right here."
   },
   {
     "id": 15,
     "category": "Adventures",
     "title": "Grocery run",
-    "src": "/memories/15-grocery-run.webp",
+    "src": "/images/15-grocery-run.webp",
     "caption": "Grocery run. A little piece of our story, kept right here."
   },
   {
     "id": 16,
     "category": "Adventures",
     "title": "Picture together after signing in",
-    "src": "/memories/16-picture-together-after-signing-in.webp",
+    "src": "/images/16-picture-together-after-signing-in.webp",
     "caption": "Picture together after signing in. A little piece of our story, kept right here."
   },
   {
     "id": 17,
     "category": "Adventures",
     "title": "Posing in the famous frame in CPT",
-    "src": "/memories/17-posing-in-the-famous-frame-in-cpt.webp",
+    "src": "/images/17-posing-in-the-famous-frame-in-cpt.webp",
     "caption": "Posing in the famous frame in CPT. A little piece of our story, kept right here."
   },
   {
     "id": 18,
     "category": "Adventures",
     "title": "trying out new food",
-    "src": "/memories/18-trying-out-new-food.webp",
+    "src": "/images/18-trying-out-new-food.webp",
     "caption": "Trying out new food. A little piece of our story, kept right here."
   },
   {
     "id": 19,
     "category": "Adventures",
     "title": "Wine tasting",
-    "src": "/memories/19-wine-tasting.webp",
+    "src": "/images/19-wine-tasting.webp",
     "caption": "Wine tasting. A little piece of our story, kept right here."
   },
   {
     "id": 20,
     "category": "Our special memories",
     "title": "Going for the boat cruise",
-    "src": "/memories/20-going-for-the-boat-cruise.webp",
+    "src": "/images/20-going-for-the-boat-cruise.webp",
     "caption": "Going for the boat cruise. A little piece of our story, kept right here."
   },
   {
     "id": 21,
     "category": "Our special memories",
     "title": "Last selfie together in CPT",
-    "src": "/memories/21-last-selfie-together-in-cpt.webp",
+    "src": "/images/21-last-selfie-together-in-cpt.webp",
     "caption": "Last selfie together in CPT. A little piece of our story, kept right here."
   },
   {
     "id": 22,
     "category": "Our special memories",
     "title": "Painting our canvases",
-    "src": "/memories/22-painting-our-canvases.webp",
+    "src": "/images/22-painting-our-canvases.webp",
     "caption": "Painting our canvases. A little piece of our story, kept right here."
   },
   {
     "id": 23,
     "category": "Our special memories",
     "title": "Shoe cam",
-    "src": "/memories/23-shoe-cam.webp",
+    "src": "/images/23-shoe-cam.webp",
     "caption": "Shoe cam. A little piece of our story, kept right here."
   },
   {
     "id": 24,
     "category": "Our special memories",
     "title": "Spotted a seagull",
-    "src": "/memories/24-spotted-a-seagull.webp",
+    "src": "/images/24-spotted-a-seagull.webp",
     "caption": "Spotted a seagull. A little piece of our story, kept right here."
   },
   {
     "id": 25,
     "category": "Our special memories",
     "title": "Swimming together",
-    "src": "/memories/25-swimming-together.webp",
+    "src": "/images/25-swimming-together.webp",
     "caption": "Swimming together. A little piece of our story, kept right here."
   },
   {
     "id": 26,
     "category": "Our special memories",
     "title": "Taking pictures together on our first date",
-    "src": "/memories/26-taking-pictures-together-on-our-first-date.webp",
+    "src": "/images/26-taking-pictures-together-on-our-first-date.webp",
     "caption": "Taking pictures together on our first date. A little piece of our story, kept right here."
   },
   {
     "id": 27,
     "category": "Our special memories",
     "title": "Toasting on a boat cruise",
-    "src": "/memories/27-toasting-on-a-boat-cruise.webp",
+    "src": "/images/27-toasting-on-a-boat-cruise.webp",
     "caption": "Toasting on a boat cruise. A little piece of our story, kept right here."
   },
   {
     "id": 28,
     "category": "Our special memories",
     "title": "Travelling to the wine farm",
-    "src": "/memories/28-travelling-to-the-wine-farm.webp",
+    "src": "/images/28-travelling-to-the-wine-farm.webp",
     "caption": "Travelling to the wine farm. A little piece of our story, kept right here."
   },
   {
     "id": 29,
     "category": "Our special memories",
     "title": "Walking down to the beach",
-    "src": "/memories/29-walking-down-to-the-beach.webp",
+    "src": "/images/29-walking-down-to-the-beach.webp",
     "caption": "Walking down to the beach. A little piece of our story, kept right here."
   },
   {
     "id": 30,
     "category": "Our everyday moments",
     "title": "Accompanying you home",
-    "src": "/memories/30-accompanying-you-home.webp",
+    "src": "/images/30-accompanying-you-home.webp",
     "caption": "Accompanying you home. A little piece of our story, kept right here."
   },
   {
     "id": 31,
     "category": "Our everyday moments",
     "title": "Call gossipping",
-    "src": "/memories/31-call-gossipping.webp",
+    "src": "/images/31-call-gossipping.webp",
     "caption": "Call gossipping. A little piece of our story, kept right here."
   },
   {
     "id": 32,
     "category": "Our everyday moments",
     "title": "Check in call after a long day",
-    "src": "/memories/32-check-in-call-after-a-long-day.webp",
+    "src": "/images/32-check-in-call-after-a-long-day.webp",
     "caption": "Check in call after a long day. A little piece of our story, kept right here."
   },
   {
     "id": 33,
     "category": "Our everyday moments",
     "title": "Napping",
-    "src": "/memories/33-napping.webp",
+    "src": "/images/33-napping.webp",
     "caption": "Napping. A little piece of our story, kept right here."
   },
   {
     "id": 34,
     "category": "Our everyday moments",
     "title": "Playing with your nose",
-    "src": "/memories/34-playing-with-your-nose.webp",
+    "src": "/images/34-playing-with-your-nose.webp",
     "caption": "Playing with your nose. A little piece of our story, kept right here."
   },
   {
     "id": 35,
     "category": "Our everyday moments",
     "title": "Showing me your outfit again",
-    "src": "/memories/35-showing-me-your-outfit-again.webp",
+    "src": "/images/35-showing-me-your-outfit-again.webp",
     "caption": "Showing me your outfit again. A little piece of our story, kept right here."
   },
   {
     "id": 36,
     "category": "Our everyday moments",
     "title": "Showing me your outfit",
-    "src": "/memories/36-showing-me-your-outfit.webp",
+    "src": "/images/36-showing-me-your-outfit.webp",
     "caption": "Showing me your outfit. A little piece of our story, kept right here."
   },
   {
     "id": 37,
     "category": "Our everyday moments",
     "title": "You yawning because you are always sleepy",
-    "src": "/memories/37-you-yawning-because-you-are-always-sleepy.webp",
+    "src": "/images/37-you-yawning-because-you-are-always-sleepy.webp",
     "caption": "You yawning because you are always sleepy. A little piece of our story, kept right here."
   }
 ];
@@ -321,11 +321,11 @@ export default function Home() {
         <div className="hero-collage">
           <div className="tape tape-one" />
           <figure className="polaroid polaroid-main">
-            <img src={memories.find(m => m.category === "Our first date")?.src || memories[0]?.src} alt="A memory from our first date" />
+            <img src={images.find(m => m.category === "Our first date")?.src || images[0]?.src} alt="A memory from our first date" />
             <figcaption>the start of something lovely</figcaption>
           </figure>
           <figure className="polaroid polaroid-small">
-            <img src={memories.find(m => m.category === "The beginning")?.src || memories[1]?.src} alt="A memory from the beginning" />
+            <img src={images.find(m => m.category === "The beginning")?.src || images[1]?.src} alt="A memory from the beginning" />
             <figcaption>and then, there was us</figcaption>
           </figure>
           <span className="scribble">♡</span>
@@ -394,7 +394,7 @@ export default function Home() {
         <p className="eyebrow">THE FIRST VOLUME</p>
         <h2>One year down.<br/><em>So many pages to go.</em></h2>
         <p className="footer-line">25.11.2025 — 25.11.2026</p>
-        <span className="footer-signoff">made with love, for Ann ♡</span>
+        <span className="footer-signoff">made with love, for My Ann ♡</span>
       </footer>
 
       {selected && <div className="lightbox" role="dialog" aria-modal="true" aria-label={selected.title} onClick={() => setSelected(null)}>
