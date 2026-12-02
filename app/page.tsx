@@ -290,7 +290,7 @@ export default function Home() {
   const [letterOpen, setLetterOpen] = useState(false);
 
   const filtered = useMemo(
-    () => activeChapter === "All memories" ? memories : memories.filter(m => m.category === activeChapter),
+    () => activeChapter === "All memories" ? images : images.filter(m => m.category === activeChapter),
     [activeChapter]
   );
   const currentIntro = chapters.find(c => c.name === activeChapter)?.intro || chapters[0].intro;
