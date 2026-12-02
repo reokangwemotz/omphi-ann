@@ -284,7 +284,7 @@ const reasons = [
 
 export default function Home() {
   const [activeChapter, setActiveChapter] = useState("All memories");
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState<(typeof images)[number] | null>(null);
   const [opened, setOpened] = useState(false);
   const [reasonIndex, setReasonIndex] = useState(-1);
   const [letterOpen, setLetterOpen] = useState(false);
